@@ -53,18 +53,14 @@ interface NotificationState {
 }
 
 export default function App() {
-  // Maintenance Mode is officially ACTIVE
-  // Public visitors see the under-construction maintenance portal.
-  // Team can bypass using passcode (e.g. 'drsons' or 'admin') or via ?live=true in URL.
+  // Website is now officially LIVE for all public visitors!
+  // Optional preview of maintenance screen available via ?maintenance=true
   const [showMaintenancePreview, setShowMaintenancePreview] = useState<boolean>(() => {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
-      if (params.get('live') === 'true' || params.get('preview') === 'true') {
-        return false;
-      }
-      return true;
+      return params.get('maintenance') === 'true';
     }
-    return true;
+    return false;
   });
 
   const [activeDivision, setActiveDivision] = useState<number>(0);
