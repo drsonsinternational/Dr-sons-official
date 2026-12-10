@@ -1,6 +1,6 @@
 {
   "name": "D R & Sons International Private Limited",
-  "description": "D R & Sons International Private Limited (Since 2026) is an incorporated commercial manufacturer specializing in fruits, vegetables powder and starch, dehydrated fruit and vegetable flakes, packaged drinking mineral water, and non-alcoholic drinks and ice creams.",
+  "description": "D R & Sons International Private Limited (Since 2026) is an incorporated commercial manufacturer specializing in fruits, vegetables powder and starch, dehydrated fruit and vegetable flakes, packaged drinking mineral water, and non-alcoholic drinks.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

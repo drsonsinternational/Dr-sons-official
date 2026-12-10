@@ -727,7 +727,7 @@ export default function MaintenancePage({ onUnlock }: MaintenancePageProps) {
               </div>
               <div className="p-2 bg-emerald-50/60 border border-emerald-900/10 text-emerald-950 flex flex-col items-center text-center gap-1">
                 <Coffee className="w-4 h-4 text-emerald-700 shrink-0" />
-                <span className="font-medium text-[10px] leading-tight">Drinks &amp; Ice Cream</span>
+                <span className="font-medium text-[10px] leading-tight">Non-Alcoholic Drinks</span>
               </div>
             </div>
 
@@ -883,7 +883,7 @@ export default function MaintenancePage({ onUnlock }: MaintenancePageProps) {
                       <option value="Fruits, Vegetables Powder and starch">Fruits, Vegetables Powder and starch</option>
                       <option value="Fruits and Vegetables Flakes">Fruits and Vegetables Flakes</option>
                       <option value="Drinking Mineral Water">Drinking Mineral Water</option>
-                      <option value="Non-Alcoholic Drinks and Ice Creams">Non-Alcoholic Drinks and Ice Creams</option>
+                      <option value="Non-Alcoholic Drinks">Non-Alcoholic Drinks</option>
                     </select>
                   </div>
                 </div>

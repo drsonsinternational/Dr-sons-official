@@ -665,7 +665,7 @@ export default function App() {
     'Fruits, Vegetables Powder and starch',
     'Fruit & Vegetable Flakes',
     'Drinking Mineral Water (250ml, 300ml, 500ml & 1L)',
-    'Non-Alcoholic Drinks & Ice Creams',
+    'Non-Alcoholic Drinks',
     'Advanced Spray & Drum Drying',
     'Class 100 Cleanroom Bottling & RO Ozonation',
     'BIS IS 14543:2004 & FSSAI Certified Supply',
@@ -715,14 +715,14 @@ export default function App() {
     {
       id: 'beverages',
       number: '04',
-      shortName: 'Drinks & Ice Creams',
-      title: 'Non-Alcoholic Drinks and Ice Creams',
-      summary: 'Continuous pasteurization, automated cleanroom bottling, and commercial continuous freezing churn suites.',
-      tagline: 'High-speed bottling and premium packaged frozen desserts',
-      image: '/assets/aistudio/image_081c2200.webp',
+      shortName: 'Non-Alcoholic Drinks',
+      title: 'Non-Alcoholic Drinks',
+      summary: 'High-shear formulation, continuous UHT pasteurization, and automated Class 1,000 cleanroom bottling for commercial beverages.',
+      tagline: 'High-speed cleanroom bottling and preserved natural fruit beverages',
+      image: '/assets/aistudio/non_alcoholic_drinks_packaging.webp',
       icon: Coffee,
-      keyItems: ['Bottled Fruit Drinks', 'Packaged Ice Creams', 'Berry Blast & Mango Passion', 'Dairy & Fruit Confections'],
-      specs: ['Continuous pasteurization', 'Cleanroom automated lines', 'Sub-zero frozen dispatch', 'Tamper-evident sealing'],
+      keyItems: ['Bottled Fruit Drinks', 'Mango Passion & Berry Blast', 'Orange Citrus & Pink Guava', 'Emerald Kiwi Mint'],
+      specs: ['Continuous UHT pasteurization', 'Cleanroom automated lines', 'Nitrogen headspace dosing', 'Tamper-evident sealing'],
       applications: 'Retail brands, supermarket chains, hospitality & distributors'
     }
   ];
@@ -1017,25 +1017,25 @@ export default function App() {
       ]
     },
     {
-      id: 'beverages-churn',
+      id: 'beverages-bottling',
       number: '04',
-      division: 'Non-Alcoholic Drinks and Ice Creams',
-      title: 'Aseptic Bottling & Continuous Churn Freeze Suites',
-      shortTitle: 'Drinks & Ice Cream Line',
-      desc: 'Sanitary jacketed 316L blending reactors, continuous plate UHT pasteurization suites, high-speed automated bottling lines, and sub-zero continuous churn ice cream freezers.',
+      division: 'Non-Alcoholic Drinks',
+      title: 'UHT Processing & Automated Cleanroom Bottling Suites',
+      shortTitle: 'Non-Alcoholic Drinks Line',
+      desc: 'Sanitary jacketed 316L blending reactors, continuous plate UHT pasteurization suites, and high-speed automated cleanroom bottling and packaging lines.',
       image: '/assets/factory/aamrit_bottling_line.webp',
       icon: Coffee,
       cleanroomClass: 'Class 1,000 Cleanroom Bottling Suite',
-      capacity: '7,500 Bottles / Hour & 1,500 L / Hr Churn',
-      equipment: '16-Head Rotary Bottler, Continuous Scraped Freezer & Blast Hardening Tunnel',
-      tags: ['UHT Pasteurization', 'Auto-Capping', 'Cold-Chain Dispatch', 'Churn Freezers'],
+      capacity: '7,500 Bottles / Hour Automated Throughput',
+      equipment: '316L Vacuum Reactor, UHT Plate Pasteurizer & 16-Head Rotary Bottler',
+      tags: ['UHT Pasteurization', '16-Head Bottling', 'Tamper-Evident Sealing', 'Palletized Dispatch'],
       stages: [
         {
           stepNumber: '01',
           stepLabel: 'Sterile Blending',
           phase: 'PHASE 01 · VACUUM REACTOR BATCH FORMULATION',
           title: 'High-Shear Dispersion & Cold Homogenization',
-          summary: 'Natural fruit purees, botanical extracts, and dairy bases are blended in 5,000-liter sanitary 316L reactors under vacuum deaeration to eliminate micro air bubbles, followed by high-pressure two-stage homogenization at 200 Bar.',
+          summary: 'Natural fruit purees, botanical extracts, and natural sweeteners are blended in 5,000-liter sanitary 316L reactors under vacuum deaeration to eliminate micro air bubbles, followed by high-pressure two-stage homogenization at 200 Bar.',
           image: '/assets/factory/stages/line4_stage1_shear_dispersion.webp',
           telemetry: [
             { label: 'Reactor Capacity', value: '5,000 Litres Sanitary 316L' },
@@ -1044,7 +1044,7 @@ export default function App() {
             { label: 'Brix Target Margin', value: '± 0.2° Automated Dosing' }
           ],
           qaStandard: 'Online Refractometer, Densitometer & Particle Size Distribution Check',
-          highlight: 'Micro-homogenization prevents fat separation and ensures silky-smooth mouthfeel.'
+          highlight: 'Micro-homogenization prevents pulp sedimentation and ensures consistent, smooth mouthfeel.'
         },
         {
           stepNumber: '02',
@@ -1067,7 +1067,7 @@ export default function App() {
           stepLabel: 'Automated Bottling',
           phase: 'PHASE 03 · 16-HEAD ROTARY FILLING & AUTO-CAPPING',
           title: 'Cleanroom Touch-Free Beverage Bottling Line',
-          summary: 'Sterile beverage stream flows into an enclosed 16-head rotary filling carousel. Bottles receive nitrogen headspace dosing, automatic cap torque fastening, and tamper-evident shrink sleeve application at speeds up to 100+ BPM.',
+          summary: 'Sterile beverage stream flows into an enclosed 16-head rotary filling carousel. Bottles receive nitrogen headspace dosing, automatic cap torque fastening, and induction seal verification at speeds up to 100+ BPM.',
           image: '/assets/factory/stages/line4_stage3_sterile_cold_filling.webp',
           telemetry: [
             { label: 'Filling Architecture', value: '16-Head Isobaric Rotary' },
@@ -1080,35 +1080,35 @@ export default function App() {
         },
         {
           stepNumber: '04',
-          stepLabel: 'Continuous Freezing',
-          phase: 'PHASE 04 · SCRAPED-SURFACE CHURN FREEZING',
-          title: 'Micro-Overrun Churning & Ice Crystal Optimization',
-          summary: 'For ice creams and frozen desserts, dairy mix enters a continuous scraped-surface cylinder freezer at -5.5°C. Micro-filtered sterile air is metered in to achieve exact overrun (40%–80%) while scraper blades keep ice crystals microscopic (<15µ).',
-          image: '/assets/factory/stages/line4_stage4_continuous_churning.webp',
+          stepLabel: 'Sleeving & Vision QC',
+          phase: 'PHASE 04 · STEAM SHRINK-SLEEVING & OPTICAL INSPECTION',
+          title: 'Tamper-Evident Sleeve Application & Laser Batch Coding',
+          summary: 'Sealed bottles pass through an enclosed stainless-steel steam shrink tunnel for full-body sleeves and tamper neck bands, followed by overhead optical vision cameras and UV laser batch coding.',
+          image: '/assets/factory/stages/line4_stage4_labeling_inspection.webp',
           telemetry: [
-            { label: 'Extrusion Temp', value: '-5.5°C Semi-Solid State' },
-            { label: 'Overrun Range', value: '40% – 85% Precision Metered' },
-            { label: 'Scraper Velocity', value: '450 RPM Stainless Blades' },
-            { label: 'Crystal Size Target', value: '< 15 Micron Velvety Body' }
+            { label: 'Sleeve Precision', value: 'Full-Body & Neck Tamper Seal' },
+            { label: 'Optical Vision QC', value: '360° Camera Defect Reject' },
+            { label: 'Batch Serialization', value: 'High-Speed UV Laser Coding' },
+            { label: 'Line Inspection Rate', value: '7,500 Bottles / Hour' }
           ],
-          qaStandard: 'Mass Flow Overrun Sensor & Texture Penetrometer Body Check',
-          highlight: 'Microscopic ice crystals deliver ultra-creamy, velvety scoop texture.'
+          qaStandard: 'Automated Optical Camera Vision Reject & Serialization Audit',
+          highlight: 'Guarantees crisp label alignment, tamper-proof sealing, and lot-level traceability on every bottle.'
         },
         {
           stepNumber: '05',
-          stepLabel: 'Blast Tunnel & Cold Chain',
-          phase: 'PHASE 05 · -35°C CRYOGENIC SPIRAL HARDENING',
-          title: 'Blast Hardening & Sub-Zero Temperature-Logged Dispatch',
-          summary: 'Filled containers pass through a -35°C forced-air cryogenic blast tunnel, reaching a core temperature of -18°C within 35 minutes. Products are palletized and transferred directly into cold-chain refrigerated dispatch reefers.',
-          image: '/assets/factory/stages/line4_stage5_blast_hardening.webp',
+          stepLabel: 'Case Packing & Dispatch',
+          phase: 'PHASE 05 · MULTIPACK BUNDLING & PALLETIZED DISPATCH',
+          title: 'Automated Case Packing & Temperature-Controlled Dispatch',
+          summary: 'Verified bottles enter automated shrink-wrap multipackers and corrugated master carton packers before robotic palletizing and barcode verification for ambient climate-controlled logistics.',
+          image: '/assets/factory/stages/line4_stage5_palletized_dispatch.webp',
           telemetry: [
-            { label: 'Blast Tunnel Heat', value: '-35°C High-Velocity Air' },
-            { label: 'Core Hardening Time', value: '35 Minutes to -18°C Core' },
-            { label: 'Cold-Chain Dispatch', value: '-20°C Reefer Fleet Storage' },
-            { label: 'Thermal Tracking', value: 'Real-Time GPS Thermologgers' }
+            { label: 'Secondary Packaging', value: 'Auto Shrink Tray & Case Pack' },
+            { label: 'Pallet Configuration', value: 'Clean Export Plastic Pallets' },
+            { label: 'Shelf Life Stability', value: 'Ambient UHT Commercial Spec' },
+            { label: 'Batch Traceability', value: 'Lot-Synced Barcode Manifest' }
           ],
-          qaStandard: 'Continuous Cold-Chain Temperature Data Logging to Final Destination',
-          highlight: 'Locks in structural stability and overrun for long-distance commercial distribution.'
+          qaStandard: 'Master Carton Checkweighing & Final Dispatch Certificate of Analysis (COA)',
+          highlight: 'Ready-to-ship commercial master cartons engineered for domestic retail and export transit.'
         }
       ]
     }
@@ -3067,7 +3067,7 @@ export default function App() {
                       <option value="Fruits, Vegetables Powder and starch">Fruits, Vegetables Powder and starch</option>
                       <option value="Fruits and Vegetables Flakes">Fruits and Vegetables Flakes</option>
                       <option value="Drinking Mineral Water (250ml, 300ml, 500ml & 1L)">Drinking Mineral Water (250ml, 300ml, 500ml &amp; 1L)</option>
-                      <option value="Non-Alcoholic Drinks and Ice Creams">Non-Alcoholic Drinks and Ice Creams</option>
+                      <option value="Non-Alcoholic Drinks">Non-Alcoholic Drinks</option>
                     </select>
                     <ChevronDown className="w-4 h-4 text-neutral-400 absolute right-1 top-1/2 -translate-y-1/2 pointer-events-none" />
                   </div>
@@ -3234,7 +3234,7 @@ export default function App() {
                 </div>
               </a>
               <p className="text-xs text-neutral-600 leading-relaxed pt-1">
-                Incorporated commercial enterprise specializing in fruits, vegetables powder and starch, dehydrated fruit &amp; vegetable flakes, packaged drinking mineral water, and non-alcoholic drinks and ice creams.
+                Incorporated commercial enterprise specializing in fruits, vegetables powder and starch, dehydrated fruit &amp; vegetable flakes, packaged drinking mineral water, and non-alcoholic drinks.
               </p>
             </div>
 
