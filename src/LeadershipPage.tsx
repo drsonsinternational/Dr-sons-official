@@ -2,9 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   ArrowRight,
-  Building2,
   ChevronRight,
-  MessageSquare,
   ShieldCheck,
   Sparkles,
   X
@@ -285,7 +283,7 @@ export default function LeadershipPage({ onNavigateHome }: LeadershipPageProps) 
       </section>
 
       {/* 4. CORPORATE GOVERNANCE PILLARS */}
-      <section className="w-full py-14 sm:py-16 bg-white border-b border-neutral-200">
+      <section className="w-full py-14 sm:py-16 bg-white">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 space-y-8">
           <div className="max-w-2xl">
             <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900">
@@ -321,48 +319,7 @@ export default function LeadershipPage({ onNavigateHome }: LeadershipPageProps) 
         </div>
       </section>
 
-      {/* 5. BOTTOM BOARD & COMMERCIAL DESK CTA */}
-      <section className="w-full py-12 sm:py-16 bg-[#f4f7f5]">
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
-          <div className="bg-[#0a2318] text-white rounded-2xl p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-lg border border-emerald-900/40">
-            <div className="space-y-2 max-w-2xl">
-              <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-[#c2a76f]">
-                <Building2 className="w-3.5 h-3.5" />
-                <span>D R &amp; Sons International Private Limited</span>
-              </div>
-              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
-                Partner directly with our commercial leadership desk
-              </h2>
-              <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
-                For contract manufacturing agreements, institutional bulk procurement, and statutory inquiries.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <button
-                type="button"
-                onClick={() => onNavigateHome('inquiry-desk')}
-                className="px-5 py-3 bg-white hover:bg-neutral-100 text-[#0a2318] text-xs font-bold uppercase tracking-wider rounded-md flex items-center gap-2 transition-colors cursor-pointer"
-              >
-                <span>Request Quote</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#c2a76f]" />
-              </button>
-
-              <a
-                href="https://wa.me/918077622461"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-5 py-3 bg-white/10 hover:bg-white/20 text-white border border-white/25 text-xs font-semibold uppercase tracking-wider rounded-md flex items-center gap-2 transition-colors tabular-nums"
-              >
-                <MessageSquare className="w-3.5 h-3.5 text-emerald-300" />
-                <span>WhatsApp: 8077622461</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. SHARED-LAYOUT EXECUTIVE BIO DRAWER (Framer Motion layoutId + Spring Physics) */}
+      {/* 5. SHARED-LAYOUT EXECUTIVE BIO DRAWER (Framer Motion layoutId + Spring Physics) */}
       <AnimatePresence>
         {selectedDirector && (
           <div className="fixed inset-0 z-50">
