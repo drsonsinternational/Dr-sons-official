@@ -76,25 +76,37 @@ export default function App() {
   // Legal & Regulatory Modal State: 'terms' | 'privacy' | 'statutory' | 'regulatory' | 'press' | null
   const [legalModalTab, setLegalModalTab] = useState<'terms' | 'privacy' | 'statutory' | 'regulatory' | 'press' | null>(null);
 
-  // Page Routing State ('home' | 'leadership') synced with #leadership URL hash
-  const [activePage, setActivePage] = useState<'home' | 'leadership'>(() => {
-    if (typeof window !== 'undefined' && window.location.hash === '#leadership') {
-      return 'leadership';
+  // Page Routing State ('home' | 'leadership') & optional Director Profile ID synced with URL hash
+  const parseHashRoute = () => {
+    if (typeof window === 'undefined') return { page: 'home' as const, directorId: null as string | null };
+    const hash = window.location.hash;
+    if (hash === '#leadership') {
+      return { page: 'leadership' as const, directorId: null };
     }
-    return 'home';
-  });
+    if (hash.startsWith('#leadership/')) {
+      return { page: 'leadership' as const, directorId: hash.replace('#leadership/', '').trim() || null };
+    }
+    return { page: 'home' as const, directorId: null };
+  };
+
+  const [activePage, setActivePage] = useState<'home' | 'leadership'>(() => parseHashRoute().page);
+  const [selectedDirectorId, setSelectedDirectorId] = useState<string | null>(() => parseHashRoute().directorId);
 
   useEffect(() => {
-    const handleHashChange = () => {
-      if (window.location.hash === '#leadership') {
-        setActivePage('leadership');
+    const syncFromHash = () => {
+      const route = parseHashRoute();
+      setActivePage(route.page);
+      setSelectedDirectorId(route.directorId);
+      if (route.page === 'leadership') {
         window.scrollTo({ top: 0, behavior: 'auto' });
-      } else {
-        setActivePage('home');
       }
     };
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    window.addEventListener('hashchange', syncFromHash);
+    window.addEventListener('popstate', syncFromHash);
+    return () => {
+      window.removeEventListener('hashchange', syncFromHash);
+      window.removeEventListener('popstate', syncFromHash);
+    };
   }, []);
 
   // Mobile Dashboard Drawer State
@@ -202,12 +214,15 @@ export default function App() {
     currentScrollAnimationRef.current = requestAnimationFrame(step);
   }, []);
 
-  const navigateToPage = useCallback((page: 'home' | 'leadership', sectionId?: string) => {
+  const navigateToPage = useCallback((page: 'home' | 'leadership', targetId?: string) => {
     if (page === 'leadership') {
+      const directorSlug = targetId || null;
+      const targetHash = directorSlug ? `#leadership/${directorSlug}` : '#leadership';
       setActivePage('leadership');
+      setSelectedDirectorId(directorSlug);
       if (typeof window !== 'undefined') {
-        if (window.location.hash !== '#leadership') {
-          window.history.pushState(null, '', '#leadership');
+        if (window.location.hash !== targetHash) {
+          window.history.pushState(null, '', targetHash);
         }
         window.scrollTo({ top: 0, behavior: 'auto' });
       }
@@ -215,14 +230,14 @@ export default function App() {
     }
 
     const scrollTarget = () => {
-      if (!sectionId) {
+      if (!targetId) {
         smoothScrollTo(0, 750);
         return;
       }
       const resolvedId =
-        sectionId === 'divisions' && desktopDivisionView === 'rotary' && window.innerWidth >= 1024
+        targetId === 'divisions' && desktopDivisionView === 'rotary' && window.innerWidth >= 1024
           ? 'divisions-rotary-concept'
-          : sectionId;
+          : targetId;
       const target = document.getElementById(resolvedId);
       if (target) {
         const targetY = target.getBoundingClientRect().top + window.scrollY - 64;
@@ -232,8 +247,9 @@ export default function App() {
 
     if (activePage !== 'home') {
       setActivePage('home');
+      setSelectedDirectorId(null);
       if (typeof window !== 'undefined') {
-        window.history.pushState(null, '', sectionId ? `#${sectionId}` : window.location.pathname + window.location.search);
+        window.history.pushState(null, '', targetId ? `#${targetId}` : window.location.pathname + window.location.search);
       }
       requestAnimationFrame(() => {
         requestAnimationFrame(scrollTarget);
@@ -1638,7 +1654,11 @@ export default function App() {
       </AnimatePresence>
 
       {activePage === 'leadership' ? (
-        <LeadershipPage onNavigateHome={(sectionId) => navigateToPage('home', sectionId)} />
+        <LeadershipPage
+          selectedDirectorId={selectedDirectorId}
+          onSelectDirector={(directorId) => navigateToPage('leadership', directorId || undefined)}
+          onNavigateHome={(sectionId) => navigateToPage('home', sectionId)}
+        />
       ) : (
         <>
 
