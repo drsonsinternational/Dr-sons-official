@@ -43,9 +43,11 @@ import {
   ArrowDown,
   Sparkles,
   AlertCircle,
-  Loader2
+  Loader2,
+  Users
 } from 'lucide-react';
 import MaintenancePage from './MaintenancePage';
+import LeadershipPage from './LeadershipPage';
 
 interface NotificationState {
   type: 'success' | 'error' | null;
@@ -73,6 +75,27 @@ export default function App() {
   
   // Legal & Regulatory Modal State: 'terms' | 'privacy' | 'statutory' | 'regulatory' | 'press' | null
   const [legalModalTab, setLegalModalTab] = useState<'terms' | 'privacy' | 'statutory' | 'regulatory' | 'press' | null>(null);
+
+  // Page Routing State ('home' | 'leadership') synced with #leadership URL hash
+  const [activePage, setActivePage] = useState<'home' | 'leadership'>(() => {
+    if (typeof window !== 'undefined' && window.location.hash === '#leadership') {
+      return 'leadership';
+    }
+    return 'home';
+  });
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      if (window.location.hash === '#leadership') {
+        setActivePage('leadership');
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      } else {
+        setActivePage('home');
+      }
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
 
   // Mobile Dashboard Drawer State
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -129,7 +152,7 @@ export default function App() {
       window.removeEventListener('resize', updateHeight);
       if (ro) ro.disconnect();
     };
-  }, []);
+  }, [activePage]);
 
   // Cinematic smooth scroll interpolation using requestAnimationFrame & easeInOutCubic
   // Provides a luxurious, continuous glide between sections so the user never feels like they skipped content
@@ -178,6 +201,47 @@ export default function App() {
 
     currentScrollAnimationRef.current = requestAnimationFrame(step);
   }, []);
+
+  const navigateToPage = useCallback((page: 'home' | 'leadership', sectionId?: string) => {
+    if (page === 'leadership') {
+      setActivePage('leadership');
+      if (typeof window !== 'undefined') {
+        if (window.location.hash !== '#leadership') {
+          window.history.pushState(null, '', '#leadership');
+        }
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+      return;
+    }
+
+    const scrollTarget = () => {
+      if (!sectionId) {
+        smoothScrollTo(0, 750);
+        return;
+      }
+      const resolvedId =
+        sectionId === 'divisions' && desktopDivisionView === 'rotary' && window.innerWidth >= 1024
+          ? 'divisions-rotary-concept'
+          : sectionId;
+      const target = document.getElementById(resolvedId);
+      if (target) {
+        const targetY = target.getBoundingClientRect().top + window.scrollY - 64;
+        smoothScrollTo(targetY, 850);
+      }
+    };
+
+    if (activePage !== 'home') {
+      setActivePage('home');
+      if (typeof window !== 'undefined') {
+        window.history.pushState(null, '', sectionId ? `#${sectionId}` : window.location.pathname + window.location.search);
+      }
+      requestAnimationFrame(() => {
+        requestAnimationFrame(scrollTarget);
+      });
+    } else {
+      scrollTarget();
+    }
+  }, [activePage, desktopDivisionView, smoothScrollTo]);
 
   // 1. HERO SECTION WHEEL LISTENER (Desktop):
   // When scrolling down from Hero, smoothly glides to the Manufacturing Divisions section at Division 01
@@ -234,7 +298,7 @@ export default function App() {
       heroEl.removeEventListener('wheel', onHeroWheel);
       if (decayTimer) clearTimeout(decayTimer);
     };
-  }, [desktopDivisionView, smoothScrollTo]);
+  }, [activePage, desktopDivisionView, smoothScrollTo]);
 
   // 2. ROTARY DIAL SECTION WHEEL LISTENER (Desktop):
   // - Step 1: Scroll down through 01 -> 02 -> 03 -> 04 (NO loop)
@@ -330,7 +394,7 @@ export default function App() {
       el.removeEventListener('wheel', onWheel);
       if (decayTimer) clearTimeout(decayTimer);
     };
-  }, [desktopDivisionView, smoothScrollTo]);
+  }, [activePage, desktopDivisionView, smoothScrollTo]);
 
   // 3. FACILITIES SECTION WHEEL LISTENER (Desktop):
   // When at the very top of Facilities and scrolling up, glide back to Rotary Divisions at division 04
@@ -389,7 +453,7 @@ export default function App() {
       el.removeEventListener('wheel', onFacilitiesWheel);
       if (decayTimer) clearTimeout(decayTimer);
     };
-  }, [desktopDivisionView, smoothScrollTo]);
+  }, [activePage, desktopDivisionView, smoothScrollTo]);
 
   // Inquiry Form State & Strict Field Validation
   const [inquiryForm, setInquiryForm] = useState({
@@ -1189,7 +1253,14 @@ export default function App() {
         <div className="w-full px-4 sm:px-8 lg:px-10 py-2.5 sm:py-3.5 flex items-center justify-between gap-4">
           
           {/* Logo Lockup */}
-          <a href="#" className="flex items-center gap-2 sm:gap-3 group shrink-0">
+          <a
+            href="#"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateToPage('home');
+            }}
+            className="flex items-center gap-2 sm:gap-3 group shrink-0"
+          >
             <div className="h-9 sm:h-11 flex items-center">
               <img 
                 src="/assets/brand/drsons_logo.webp" 
@@ -1213,13 +1284,7 @@ export default function App() {
               href={desktopDivisionView === 'rotary' ? '#divisions-rotary-concept' : '#divisions'}
               onClick={(e) => {
                 e.preventDefault();
-                const target = document.getElementById(
-                  desktopDivisionView === 'rotary' ? 'divisions-rotary-concept' : 'divisions'
-                );
-                if (target) {
-                  const targetY = target.getBoundingClientRect().top + window.scrollY - 64;
-                  smoothScrollTo(targetY, 850);
-                }
+                navigateToPage('home', 'divisions');
               }}
               className="hover:text-emerald-950 transition-colors cursor-pointer"
             >
@@ -1229,15 +1294,25 @@ export default function App() {
               href="#facilities" 
               onClick={(e) => {
                 e.preventDefault();
-                const target = document.getElementById('facilities');
-                if (target) {
-                  const targetY = target.getBoundingClientRect().top + window.scrollY - 64;
-                  smoothScrollTo(targetY, 850);
-                }
+                navigateToPage('home', 'facilities');
               }}
               className="hover:text-emerald-950 transition-colors cursor-pointer"
             >
               Facilities
+            </a>
+            <a
+              href="#leadership"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateToPage('leadership');
+              }}
+              className={`transition-colors cursor-pointer ${
+                activePage === 'leadership'
+                  ? 'text-[#0a2318] font-bold underline decoration-[#c2a76f] decoration-2 underline-offset-4'
+                  : 'hover:text-emerald-950 text-neutral-700'
+              }`}
+            >
+              Leadership
             </a>
             <button 
               onClick={() => setLegalModalTab('regulatory')}
@@ -1276,11 +1351,7 @@ export default function App() {
               href="#inquiry-desk"
               onClick={(e) => {
                 e.preventDefault();
-                const target = document.getElementById('inquiry-desk');
-                if (target) {
-                  const targetY = target.getBoundingClientRect().top + window.scrollY - 64;
-                  smoothScrollTo(targetY, 850);
-                }
+                navigateToPage('home', 'inquiry-desk');
               }}
               className="hidden lg:inline-flex items-center gap-1.5 px-4 py-2 bg-[#0a2318] hover:bg-[#143e2b] text-white text-xs font-semibold uppercase tracking-wider rounded-md shadow-xs transition-colors cursor-pointer"
             >
@@ -1370,7 +1441,11 @@ export default function App() {
                   <nav className="space-y-1">
                     <a
                       href="#divisions"
-                      onClick={() => setMobileMenuOpen(false)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        setMobileMenuOpen(false);
+                        navigateToPage('home', 'divisions');
+                      }}
                       className="flex items-center justify-between p-2.5 text-xs font-bold text-neutral-900 hover:bg-emerald-50/60 border border-transparent hover:border-emerald-800/20 transition-all"
                     >
                       <div className="flex items-center gap-2.5">
@@ -1385,8 +1460,10 @@ export default function App() {
                         <button
                           key={`drawer-div-${div.id}`}
                           onClick={() => {
-                            scrollToDivision(idx);
                             setMobileMenuOpen(false);
+                            setActiveDivision(idx);
+                            setRotaryDivision(idx);
+                            navigateToPage('home', 'divisions');
                           }}
                           className="flex items-center gap-2.5 w-full text-left py-1 text-xs text-neutral-700 hover:text-emerald-950 hover:bg-neutral-50 px-1.5 transition-colors cursor-pointer"
                         >
@@ -1400,7 +1477,11 @@ export default function App() {
 
                     <a
                       href="#facilities"
-                      onClick={() => setMobileMenuOpen(false)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        setMobileMenuOpen(false);
+                        navigateToPage('home', 'facilities');
+                      }}
                       className="flex items-center justify-between p-2.5 text-xs font-bold text-neutral-900 hover:bg-emerald-50/60 border border-transparent hover:border-emerald-800/20 transition-all"
                     >
                       <div className="flex items-center gap-2.5">
@@ -1411,8 +1492,32 @@ export default function App() {
                     </a>
 
                     <a
+                      href="#leadership"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        setMobileMenuOpen(false);
+                        navigateToPage('leadership');
+                      }}
+                      className={`flex items-center justify-between p-2.5 text-xs font-bold border transition-all ${
+                        activePage === 'leadership'
+                          ? 'bg-emerald-50/80 text-[#0a2318] border-emerald-800/25'
+                          : 'text-neutral-900 hover:bg-emerald-50/60 border-transparent hover:border-emerald-800/20'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <Users className="w-4 h-4 text-emerald-700" />
+                        <span>Leadership Team</span>
+                      </div>
+                      <ChevronRight className="w-3.5 h-3.5 text-neutral-400" />
+                    </a>
+
+                    <a
                       href="#inquiry-desk"
-                      onClick={() => setMobileMenuOpen(false)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        setMobileMenuOpen(false);
+                        navigateToPage('home', 'inquiry-desk');
+                      }}
                       className="flex items-center justify-between p-2.5 text-xs font-bold text-neutral-900 hover:bg-emerald-50/60 border border-transparent hover:border-emerald-800/20 transition-all"
                     >
                       <div className="flex items-center gap-2.5">
@@ -1531,6 +1636,11 @@ export default function App() {
           </div>
         )}
       </AnimatePresence>
+
+      {activePage === 'leadership' ? (
+        <LeadershipPage onNavigateHome={(sectionId) => navigateToPage('home', sectionId)} />
+      ) : (
+        <>
 
       {/* HERO SECTION: Fullscreen Ambient Industrial Video Banner */}
       <section id="hero" ref={heroSectionRef} className="relative w-full h-[calc(100dvh-56px)] sm:h-[calc(100dvh-73px)] min-h-[580px] flex items-center justify-center overflow-hidden bg-[#0c2117]">
@@ -3211,6 +3321,9 @@ export default function App() {
         </div>
       </section>
 
+        </>
+      )}
+
       {/* ENTERPRISE CORPORATE FOOTER */}
       <footer className="w-full bg-[#f6f8f6] border-t border-neutral-200 text-neutral-600">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-16">
@@ -3218,7 +3331,14 @@ export default function App() {
           {/* Top Brand & Summary Row */}
           <div className="pb-10 border-b border-neutral-200 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-xl">
-              <a href="#" className="flex items-center gap-3">
+              <a
+                href="#"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateToPage('home');
+                }}
+                className="flex items-center gap-3"
+              >
                 <img 
                   src="/assets/brand/drsons_logo.webp" 
                   alt="D R & SONS INTERNATIONAL" 
@@ -3280,9 +3400,9 @@ export default function App() {
                   <li key={`footer-div-${div.id}`}>
                     <button
                       onClick={() => {
-                        scrollToDivision(idx);
-                        const el = document.getElementById('divisions');
-                        if (el) el.scrollIntoView({ behavior: 'smooth' });
+                        setActiveDivision(idx);
+                        setRotaryDivision(idx);
+                        navigateToPage('home', 'divisions');
                       }}
                       className="hover:text-[#143e2b] hover:underline transition-colors text-left cursor-pointer block"
                     >
@@ -3293,6 +3413,10 @@ export default function App() {
                 <li className="pt-1">
                   <a 
                     href="#divisions" 
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateToPage('home', 'divisions');
+                    }}
                     className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#143e2b] hover:underline"
                   >
                     <span>Explore All Divisions</span>
@@ -3312,6 +3436,12 @@ export default function App() {
                   <li key={`footer-fac-${idx}`}>
                     <a 
                       href="#facilities" 
+                      onClick={(e) => {
+                        e.preventDefault();
+                        setSelectedFacilityLine(idx);
+                        setSelectedFacilityStage(0);
+                        navigateToPage('home', 'facilities');
+                      }}
                       className="hover:text-[#143e2b] hover:underline transition-colors block text-left"
                     >
                       Line {fac.number}. {fac.title}
@@ -3321,6 +3451,10 @@ export default function App() {
                 <li className="pt-1">
                   <a 
                     href="#facilities" 
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateToPage('home', 'facilities');
+                    }}
                     className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#143e2b] hover:underline"
                   >
                     <span>View Infrastructure</span>
@@ -3339,6 +3473,10 @@ export default function App() {
                 <li>
                   <a 
                     href="#inquiry-desk" 
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateToPage('home', 'inquiry-desk');
+                    }}
                     className="hover:text-[#143e2b] hover:underline transition-colors block"
                   >
                     Submit Specifications &amp; RFQ
@@ -3365,6 +3503,10 @@ export default function App() {
                 <li className="pt-1">
                   <a 
                     href="#inquiry-desk"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateToPage('home', 'inquiry-desk');
+                    }}
                     className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#143e2b] hover:underline"
                   >
                     <span>Request Quotation</span>
@@ -3380,6 +3522,14 @@ export default function App() {
                 Corporate Governance
               </h4>
               <ul className="space-y-2 text-xs text-neutral-600">
+                <li>
+                  <button
+                    onClick={() => navigateToPage('leadership')}
+                    className="hover:text-[#143e2b] hover:underline transition-colors cursor-pointer text-left font-medium text-[#0a2318]"
+                  >
+                    Our Leadership Team
+                  </button>
+                </li>
                 <li>
                   <button 
                     onClick={() => setLegalModalTab('terms')}
