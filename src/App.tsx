@@ -4059,6 +4059,10 @@ export default function App() {
                         <span className="text-neutral-500">Authority:</span>
                         <span className="font-bold text-neutral-900">Ministry of Corporate Affairs (MCA)</span>
                       </div>
+                      <div className="flex justify-between border-b border-neutral-200 pb-1.5 gap-4">
+                        <span className="text-neutral-500 shrink-0">Directors (DIN):</span>
+                        <span className="font-bold text-neutral-900 text-right tabular-nums">Kapil Yadav (12077638) · Rohit Yadav (12077637)</span>
+                      </div>
                       <div className="flex justify-between border-b border-neutral-200 pb-1.5">
                         <span className="text-neutral-500">Standards:</span>
                         <span className="font-bold text-neutral-900">FSSAI Certified Facilities</span>

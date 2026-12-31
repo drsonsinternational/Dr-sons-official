@@ -6,6 +6,7 @@ export interface DirectorProfile {
   id: string;
   name: string;
   title: string;
+  din: string;
   entity: string;
   image: string;
   overview: string[];
@@ -26,6 +27,7 @@ export const DIRECTORS: DirectorProfile[] = [
     id: 'kapil-yadav',
     name: 'Kapil Yadav',
     title: 'Director',
+    din: '12077638',
     entity: 'D R & Sons International Private Limited',
     image: '/assets/leadership/kapil_yadav.webp',
     overview: [
@@ -52,13 +54,14 @@ export const DIRECTORS: DirectorProfile[] = [
     ]
   },
   {
-    id: 'sachin-yadav',
-    name: 'Sachin Yadav',
+    id: 'rohit-yadav',
+    name: 'Rohit Yadav',
     title: 'Director',
+    din: '12077637',
     entity: 'D R & Sons International Private Limited',
-    image: '/assets/leadership/sachin_yadav.webp',
+    image: '/assets/leadership/rohit_yadav.webp',
     overview: [
-      'Sachin Yadav serves as Director of D R & Sons International Private Limited, leading agricultural procurement discipline, production process engineering, and nationwide supply chain execution.',
+      'Rohit Yadav serves as Director of D R & Sons International Private Limited, leading agricultural procurement discipline, production process engineering, and nationwide supply chain execution.',
       'He oversees farm-gate raw material sourcing, BIS IS 14543:2004 packaged drinking water conformity, and cleanroom packaging workflows to maintain consistent commercial delivery schedules.'
     ],
     oversightAreas: [
@@ -184,6 +187,10 @@ export default function LeadershipPage({
                         <span className="font-semibold text-neutral-900">{selectedDirector.title}</span>
                       </div>
                       <div className="flex justify-between gap-4 border-b border-neutral-100 pb-2.5">
+                        <span className="text-neutral-500">DIN</span>
+                        <span className="font-mono font-semibold text-neutral-900 tabular-nums">{selectedDirector.din}</span>
+                      </div>
+                      <div className="flex justify-between gap-4 border-b border-neutral-100 pb-2.5">
                         <span className="text-neutral-500">Company</span>
                         <span className="font-medium text-neutral-900 text-right">D R &amp; Sons International Pvt. Ltd.</span>
                       </div>
@@ -205,7 +212,7 @@ export default function LeadershipPage({
                         {selectedDirector.name}
                       </h1>
                       <p className="text-base sm:text-lg font-medium text-[#0a2318]">
-                        {selectedDirector.title}
+                        {selectedDirector.title} · <span className="font-mono text-sm tabular-nums text-neutral-700">DIN: {selectedDirector.din}</span>
                       </p>
                       <p className="text-xs sm:text-sm text-neutral-500">
                         {selectedDirector.entity}
@@ -380,6 +387,9 @@ export default function LeadershipPage({
                       </h3>
                       <p className="text-xs sm:text-sm text-neutral-600 mt-1">
                         {director.title}
+                      </p>
+                      <p className="text-[11px] font-mono text-neutral-500 mt-0.5 tabular-nums">
+                        DIN: {director.din}
                       </p>
                     </motion.article>
                   ))}
