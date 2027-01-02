@@ -38,7 +38,7 @@ export default function LeadershipPage({ onNavigateHome }: LeadershipPageProps) 
 
   return (
     <div className="w-full bg-[#f8f7f4] text-neutral-900 min-h-[calc(100vh-140px)]">
-      <div className="w-full max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 pt-8 sm:pt-12 pb-16 sm:pb-24 space-y-14 sm:space-y-16">
+      <div className="w-full max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 pt-8 sm:pt-10 pb-16 sm:pb-24 space-y-10 sm:space-y-12">
         <div>
           {/* Subtle Breadcrumb */}
           <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[11px] text-neutral-400 mb-6">
@@ -53,22 +53,19 @@ export default function LeadershipPage({ onNavigateHome }: LeadershipPageProps) 
             <span className="text-neutral-600 font-medium">Our leadership team</span>
           </nav>
 
-          {/* Main Editorial Serif Heading */}
+          {/* Main Centered Bold Serif Heading */}
           <motion.header
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-lg space-y-3"
+            className="text-center pt-2"
           >
             <h1
-              className="text-4xl sm:text-[2.75rem] font-medium tracking-tight text-[#0a2318] leading-tight"
+              className="text-4xl sm:text-5xl font-bold tracking-tight text-[#0a2318] leading-tight"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Our leadership team
             </h1>
-            <p className="text-xs sm:text-[13px] text-neutral-600 leading-relaxed">
-              Guiding D R &amp; Sons International Private Limited across corporate governance, certified manufacturing standards, and digital systems infrastructure.
-            </p>
           </motion.header>
         </div>
 
