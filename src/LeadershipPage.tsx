@@ -75,58 +75,51 @@ export default function LeadershipPage({ onNavigateHome }: LeadershipPageProps) 
         </div>
       </div>
 
-      {/* 2. Editorial Split Hero (Johnson & Johnson Corporate Reference) */}
-      <section className="w-full border-b border-neutral-200 bg-white">
-        <div className="w-full max-w-6xl mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-            {/* Left: Clean Editorial Portraits */}
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-4"
-            >
-              {DIRECTORS.map((director) => (
-                <div
-                  key={`hero-${director.id}`}
-                  className="aspect-[4/5] w-full bg-[#e9ebed] overflow-hidden"
-                >
-                  <img
-                    src={director.image}
-                    alt={`${director.name}, ${director.title}`}
-                    className="w-full h-full object-cover object-top"
-                  />
-                </div>
-              ))}
-            </motion.div>
-
-            {/* Right: Clean Editorial Display Title */}
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-6 space-y-5 lg:pl-4"
-            >
-              <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-normal tracking-tight text-neutral-900 leading-[1.08]">
-                Our leadership team
+      {/* 2. Redesigned Editorial Title Section (Deep Emerald Architectural Header) */}
+      <section className="w-full bg-[#0a2318] text-white border-b border-emerald-950 relative overflow-hidden">
+        <div
+          className="absolute inset-0 opacity-[0.06] pointer-events-none"
+          style={{
+            backgroundImage: 'radial-gradient(#c2a76f 1px, transparent 1px)',
+            backgroundSize: '28px 28px'
+          }}
+        />
+        <div className="w-full max-w-6xl mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16 relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+            className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end"
+          >
+            <div className="lg:col-span-7 space-y-4">
+              <div className="w-10 h-[2px] bg-[#c2a76f]" />
+              <h1 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-tight text-white leading-[1.08] text-balance">
+                Our Leadership Team
               </h1>
+            </div>
 
-              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed max-w-lg">
-                Our Board of Directors leads D R &amp; Sons International Private Limited with strict commitment to food safety standards, automated processing quality, and reliable commercial supply.
+            <div className="lg:col-span-5 lg:border-l lg:border-white/15 lg:pl-8">
+              <p className="text-sm sm:text-[15px] text-neutral-200 leading-relaxed font-normal">
+                Steering D R &amp; Sons International Private Limited with statutory governance, cleanroom engineering discipline, and reliable commercial manufacturing supply.
               </p>
-            </motion.div>
-          </div>
+            </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* 3. Board of Directors Portrait Grid (Name, Designation & DIN Only) */}
-      <section className="w-full py-14 sm:py-20 bg-white border-b border-neutral-200">
-        <div className="w-full max-w-6xl mx-auto px-4 sm:px-8 lg:px-12 space-y-10">
-          <h2 className="text-2xl sm:text-3xl font-normal tracking-tight text-neutral-900">
-            Board of Directors
-          </h2>
+      {/* 3. Board of Directors Portrait Grid (Single, Authoritative Placement) */}
+      <section className="w-full py-12 sm:py-16 bg-white border-b border-neutral-200">
+        <div className="w-full max-w-6xl mx-auto px-4 sm:px-8 lg:px-12 space-y-8 sm:space-y-10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-neutral-200 pb-4">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900">
+              Board of Directors
+            </h2>
+            <span className="text-xs font-mono text-neutral-500 tabular-nums">
+              <strong className="text-[#0a2318]">02</strong> Directors · MCA Registered
+            </span>
+          </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-10 max-w-3xl">
             {DIRECTORS.map((director, idx) => (
               <motion.article
                 key={director.id}
@@ -134,25 +127,25 @@ export default function LeadershipPage({ onNavigateHome }: LeadershipPageProps) 
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className="flex flex-col"
+                className="group flex flex-col"
               >
                 {/* Clean Neutral Studio Portrait */}
-                <div className="aspect-[4/5] w-full bg-[#e9ebed] overflow-hidden mb-4">
+                <div className="aspect-[4/5] w-full bg-[#e9ebed] overflow-hidden mb-4 border border-neutral-200/80">
                   <img
                     src={director.image}
                     alt={`${director.name}, ${director.title}`}
-                    className="w-full h-full object-cover object-top"
+                    className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                   />
                 </div>
 
                 {/* Name, Designation & DIN Number */}
-                <h3 className="text-base sm:text-lg font-medium text-neutral-900">
+                <h3 className="text-lg sm:text-xl font-bold tracking-tight text-neutral-900">
                   {director.name}
                 </h3>
-                <p className="text-xs sm:text-sm text-neutral-600 mt-1">
+                <p className="text-xs sm:text-sm font-medium text-[#0a2318] mt-0.5">
                   {director.title}
                 </p>
-                <p className="text-xs font-mono text-neutral-500 mt-0.5 tabular-nums">
+                <p className="text-xs font-mono text-neutral-500 mt-1 tabular-nums">
                   DIN: {director.din}
                 </p>
               </motion.article>
@@ -162,9 +155,9 @@ export default function LeadershipPage({ onNavigateHome }: LeadershipPageProps) 
       </section>
 
       {/* 4. Clean Governance Standards Row */}
-      <section className="w-full py-14 sm:py-16 bg-[#fafbfa]">
+      <section className="w-full py-12 sm:py-16 bg-[#fafbfa]">
         <div className="w-full max-w-6xl mx-auto px-4 sm:px-8 lg:px-12 space-y-8">
-          <h2 className="text-xl sm:text-2xl font-normal tracking-tight text-neutral-900">
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900">
             Governance Standards
           </h2>
 
