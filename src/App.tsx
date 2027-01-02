@@ -76,28 +76,21 @@ export default function App() {
   // Legal & Regulatory Modal State: 'terms' | 'privacy' | 'statutory' | 'regulatory' | 'press' | null
   const [legalModalTab, setLegalModalTab] = useState<'terms' | 'privacy' | 'statutory' | 'regulatory' | 'press' | null>(null);
 
-  // Page Routing State ('home' | 'leadership') & optional Director Profile ID synced with URL hash
+  // Page Routing State ('home' | 'leadership') synced with #leadership URL hash
   const parseHashRoute = () => {
-    if (typeof window === 'undefined') return { page: 'home' as const, directorId: null as string | null };
-    const hash = window.location.hash;
-    if (hash === '#leadership') {
-      return { page: 'leadership' as const, directorId: null };
-    }
-    if (hash.startsWith('#leadership/')) {
-      return { page: 'leadership' as const, directorId: hash.replace('#leadership/', '').trim() || null };
-    }
-    return { page: 'home' as const, directorId: null };
+    if (typeof window === 'undefined') return 'home' as const;
+    return window.location.hash === '#leadership' || window.location.hash.startsWith('#leadership/')
+      ? ('leadership' as const)
+      : ('home' as const);
   };
 
-  const [activePage, setActivePage] = useState<'home' | 'leadership'>(() => parseHashRoute().page);
-  const [selectedDirectorId, setSelectedDirectorId] = useState<string | null>(() => parseHashRoute().directorId);
+  const [activePage, setActivePage] = useState<'home' | 'leadership'>(() => parseHashRoute());
 
   useEffect(() => {
     const syncFromHash = () => {
-      const route = parseHashRoute();
-      setActivePage(route.page);
-      setSelectedDirectorId(route.directorId);
-      if (route.page === 'leadership') {
+      const nextPage = parseHashRoute();
+      setActivePage(nextPage);
+      if (nextPage === 'leadership') {
         window.scrollTo({ top: 0, behavior: 'auto' });
       }
     };
@@ -216,13 +209,10 @@ export default function App() {
 
   const navigateToPage = useCallback((page: 'home' | 'leadership', targetId?: string) => {
     if (page === 'leadership') {
-      const directorSlug = targetId || null;
-      const targetHash = directorSlug ? `#leadership/${directorSlug}` : '#leadership';
       setActivePage('leadership');
-      setSelectedDirectorId(directorSlug);
       if (typeof window !== 'undefined') {
-        if (window.location.hash !== targetHash) {
-          window.history.pushState(null, '', targetHash);
+        if (window.location.hash !== '#leadership') {
+          window.history.pushState(null, '', '#leadership');
         }
         window.scrollTo({ top: 0, behavior: 'auto' });
       }
@@ -247,7 +237,6 @@ export default function App() {
 
     if (activePage !== 'home') {
       setActivePage('home');
-      setSelectedDirectorId(null);
       if (typeof window !== 'undefined') {
         window.history.pushState(null, '', targetId ? `#${targetId}` : window.location.pathname + window.location.search);
       }
@@ -1654,11 +1643,7 @@ export default function App() {
       </AnimatePresence>
 
       {activePage === 'leadership' ? (
-        <LeadershipPage
-          selectedDirectorId={selectedDirectorId}
-          onSelectDirector={(directorId) => navigateToPage('leadership', directorId || undefined)}
-          onNavigateHome={(sectionId) => navigateToPage('home', sectionId)}
-        />
+        <LeadershipPage onNavigateHome={(sectionId) => navigateToPage('home', sectionId)} />
       ) : (
         <>
 
